@@ -6,6 +6,7 @@ import {
   APPS_SCRIPT_ENDPOINT,
   isAppsScriptConfigured,
 } from "@/lib/apps-script";
+import { US_OFFICE_PHONE } from "@/lib/contact-info";
 
 /* ------------------------------------------------------------------ */
 /*  Office data                                                        */
@@ -15,13 +16,13 @@ const offices = [
   {
     location: "USA Headquarters",
     address: "Silicon Valley, California",
-    phone: "+1 (408) 464-8007",
+    ...US_OFFICE_PHONE,
     flag: "🇺🇸",
   },
   {
     location: "USA Technical Sales",
     address: "Houston, Texas",
-    phone: "+1 (408) 836-6751",
+    ...US_OFFICE_PHONE,
     flag: "🇺🇸",
   },
   {
@@ -428,7 +429,7 @@ export default function ContactPage() {
                                 href={`tel:${office.phone.replace(/\s/g, "")}`}
                                 className="text-dm-accent text-sm mt-1.5 inline-block hover:text-dm-accent-light transition-colors"
                               >
-                                {office.phone}
+                                {"phoneLabel" in office ? office.phoneLabel : office.phone}
                               </a>
                             ) : (
                               <p className="text-dm-gray text-sm mt-1.5">

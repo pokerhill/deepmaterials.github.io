@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
+import { US_OFFICE_PHONE } from "@/lib/contact-info";
 
 /* ------------------------------------------------------------------ */
 /*  Shared office data                                                 */
@@ -11,7 +12,7 @@ const offices = [
   {
     location: "USA Headquarters",
     address: "Silicon Valley, California",
-    phone: "+1 (408) 464-8007",
+    ...US_OFFICE_PHONE,
     flag: "🇺🇸",
   },
   {
@@ -29,7 +30,7 @@ const offices = [
   {
     location: "Houston Office",
     address: "Houston, Texas",
-    phone: "+1 (408) 836-6751",
+    ...US_OFFICE_PHONE,
     flag: "🇺🇸",
   },
   {
@@ -177,7 +178,7 @@ export default function AboutPage() {
                       href={`tel:${office.phone.replace(/\s/g, "")}`}
                       className="mt-4 text-dm-accent text-sm hover:text-dm-accent-light transition-colors"
                     >
-                      {office.phone}
+                      {"phoneLabel" in office ? office.phoneLabel : office.phone}
                     </a>
                   ) : (
                     <p className="mt-4 text-dm-gray text-sm">

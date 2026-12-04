@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { US_OFFICE_PHONE } from "@/lib/contact-info";
 
 const PRODUCT_LINKS = [
   { href: "/products", label: "Thermal Interface Materials" },
@@ -97,18 +98,18 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="tel:+14088366751"
+                  href={`tel:${US_OFFICE_PHONE.phone}`}
                   className="hover:text-dm-accent transition-colors duration-200"
                 >
-                  USA Technical Sales: +1 (408) 836-6751
+                  USA Technical Sales: {US_OFFICE_PHONE.phoneLabel}
                 </a>
               </li>
               <li>
                 <a
-                  href="tel:+14084648007"
+                  href={`tel:${US_OFFICE_PHONE.phone}`}
                   className="hover:text-dm-accent transition-colors duration-200"
                 >
-                  USA Headquarters: +1 (408) 464-8007
+                  USA Headquarters: {US_OFFICE_PHONE.phoneLabel}
                 </a>
               </li>
             </ul>
