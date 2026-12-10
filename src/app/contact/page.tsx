@@ -21,7 +21,7 @@ const offices = [
   },
   {
     location: "USA Technical Sales",
-    address: "Houston, Texas\nSilicon Valley, California",
+    address: "Silicon Valley, California",
     ...US_OFFICE_PHONE,
     flag: "🇺🇸",
   },
